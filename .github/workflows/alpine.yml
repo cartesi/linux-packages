@@ -64,7 +64,7 @@ jobs:
         if: matrix.arch != 'riscv64'
         continue-on-error: true
         working-directory: alpine
-        run: make -k test TARGET_ARCH=${{ matrix.arch }} KEY_NAME=disposable
+        run: make -k test-packages TARGET_ARCH=${{ matrix.arch }} KEY_NAME=disposable IMA
 
       - name: Build riscv64 packages only
         id: build-riscv64
@@ -78,7 +78,7 @@ jobs:
         if: matrix.arch == 'riscv64'
         continue-on-error: true
         working-directory: alpine
-        run: make -k test TARGET_ARCH=${{ matrix.arch }} KEY_NAME=disposable PACKAGES="cartesi-machine-linux-image cartesi-machine-rootfs-image cartesi-machine-guest-linux-headers cartesi-machine-guest-tools"
+        run: make -k test-packages TARGET_ARCH=${{ matrix.arch }} KEY_NAME=disposable PACKAGES="cartesi-machine-linux-image cartesi-machine-rootfs-image cartesi-machine-guest-linux-headers cartesi-machine-guest-tools"
 
       - name: Export builder container image
         run: docker save cartesi/apk-builder-${{ matrix.docker_arch }} | gzip > /tmp/apk-builder-${{ matrix.docker_arch }}.tar.gz

@@ -64,7 +64,7 @@ jobs:
         continue-on-error: true
         working-directory: debian
         run: |
-            make -k test \
+            make -k test-packages \
               TARGET_ARCH=${{ matrix.arch }} \
               PACKAGES_ALLARCH="${{ matrix.packages_allarch }}"
 
@@ -74,7 +74,7 @@ jobs:
         continue-on-error: true
         working-directory: debian
         run: |
-            make -k packages \
+            make -k test-packages \
               TARGET_ARCH=${{ matrix.arch }} \
               PACKAGES="cartesi-machine-guest-tools"
 
