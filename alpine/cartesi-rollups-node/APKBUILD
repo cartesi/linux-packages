@@ -1,0 +1,38 @@
+# Maintainer: Cartesi Packages <noreply@packages.cartesi.io>
+pkgname=cartesi-rollups-node
+pkgver=2.0.0_beta1
+pkgrel=1
+_pkgver=2.0.0-beta.1
+_commit=f4a6e73ea01cc8da85702df40f22b4bf6e4e09a7
+pkgdesc="The Cartesi Rollups Node reference implementation"
+url="https://github.com/cartesi/rollups-node"
+arch="all"
+license="Apache-2.0"
+depends="cartesi-machine-emulator>=0.23 cartesi-machine-emulator<0.24"
+makedepends="build-base cartesi-machine-emulator-dev>=0.23 cartesi-machine-emulator-dev<0.24"
+options="!check net"
+source="rollups-node-$_pkgver.tar.gz::https://github.com/cartesi/rollups-node/archive/$_commit.tar.gz"
+sha256sums="a4a62ff4e5f534ec0124768289f760aa72ab3fd8d5ebca3d3c8841d3f636f72f  rollups-node-$_pkgver.tar.gz"
+
+_builddir="$srcdir/rollups-node-$_commit"
+
+build() {
+	cd "$_builddir"
+	export CGO_CFLAGS="-I/usr/include"
+	export CGO_LDFLAGS="-L/usr/lib"
+	local artifacts="node cli evm-reader advancer validator claimer jsonrpc-api prt"
+	for artifact in $artifacts; do
+		go build \
+			-ldflags "-s -w -X 'github.com/cartesi/rollups-node/internal/version.BuildVersion=$_pkgver' -r /usr/lib" \
+			./cmd/cartesi-rollups-$artifact
+	done
+}
+
+package() {
+	cd "$_builddir"
+	local artifacts="node cli evm-reader advancer validator claimer jsonrpc-api prt"
+	for artifact in $artifacts; do
+		install -Dm755 cartesi-rollups-$artifact \
+			"$pkgdir/usr/bin/cartesi-rollups-$artifact"
+	done
+}

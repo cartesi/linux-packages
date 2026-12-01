@@ -1,0 +1,16 @@
+#!/bin/bash
+pkgname=cartesi-machine-emulator
+pkgver=0.23.0
+pkgrel=1
+_pkgver=${pkgver}
+sources=("${pkgname}_${pkgver}.orig.tar.gz::https://github.com/cartesi/machine-emulator/archive/refs/tags/v${_pkgver}.tar.gz"
+         "debian/patches/add-generated-files.diff::https://github.com/cartesi/machine-emulator/releases/download/v${_pkgver}/add-generated-files.diff")
+sha256sums=("a8136b43648ce32db5e6172a3d59eadafc6e5d7905f8d3589eb3fe71de89995a  ${pkgname}_${pkgver}.orig.tar.gz"
+            "545051fabebea59c5d4943ca5c7b341b13d2862c27b22b77240c0387a10d86ab  debian/patches/add-generated-files.diff")
+arch=any
+
+prepare() {
+    tar -xf ${pkgname}_${pkgver}.orig.tar.gz
+    mv machine-emulator-${_pkgver} ${pkgname}-${pkgver}
+    patch -d ${pkgname}-${pkgver} -Np1 < debian/patches/add-generated-files.diff
+}
