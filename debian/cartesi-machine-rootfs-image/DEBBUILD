@@ -1,10 +1,10 @@
 #!/bin/bash
 pkgname=cartesi-machine-rootfs-image
-pkgver=0.18.0
+pkgver=0.18.1
 pkgrel=1
 _pkgver_tools=${pkgver}
 sources=("rootfs.ext2::https://github.com/cartesi/machine-guest-tools/releases/download/v${_pkgver_tools}/rootfs-tools.ext2")
-sha256sums="6c159937485c99f695021c4f2ea2a57bdadcf4e4bce8e71af5bee3bb9552802e rootfs.ext2"
+sha256sums="2ebb06d50f23f969b55aaf99274e0ddb842e710414de7b26cb8cbae834f56b90 rootfs.ext2"
 arch=all
 
 prepare() {
