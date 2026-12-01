@@ -1,18 +1,18 @@
 # Maintainer: Cartesi Packages <noreply@packages.cartesi.io>
 pkgname=cartesi-rollups-node
-pkgver=2.0.0_alpha13
+pkgver=2.0.0_alpha14
 pkgrel=1
-_pkgver=2.0.0-alpha.13
-_commit=667962aa3632bb54f783ff8dfc75671e9c38c1cb
+_pkgver=2.0.0-alpha.14
+_commit=5728caa0626624ab0c2cac198a78635a79457c70
 pkgdesc="The Cartesi Rollups Node reference implementation"
 url="https://github.com/cartesi/rollups-node"
 arch="all"
 license="Apache-2.0"
-depends="cartesi-machine-emulator>=0.21 cartesi-machine-emulator<0.22"
-makedepends="build-base cartesi-machine-emulator-dev>=0.21 cartesi-machine-emulator-dev<0.22"
+depends="cartesi-machine-emulator>=0.22 cartesi-machine-emulator<0.23"
+makedepends="build-base cartesi-machine-emulator-dev>=0.22 cartesi-machine-emulator-dev<0.23"
 options="!check net"
 source="rollups-node-$_pkgver.tar.gz::https://github.com/cartesi/rollups-node/archive/$_commit.tar.gz"
-sha256sums="ee35bc966b69cfd0594cc0a77cc7f9b0b7f97793c6a92c77e255124aa1b2134e  rollups-node-$_pkgver.tar.gz"
+sha256sums="76f116bd7c108e49b2df33ce5eee2ff17970674aed96d086df20fd99e016a026  rollups-node-$_pkgver.tar.gz"
 
 _builddir="$srcdir/rollups-node-$_commit"
 
