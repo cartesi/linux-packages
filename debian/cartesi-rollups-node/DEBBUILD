@@ -1,10 +1,10 @@
 #!/bin/bash
 pkgname=cartesi-rollups-node
-pkgver=2.0.0-alpha.13
+pkgver=2.0.0-alpha.14
 pkgrel=1
-_commit=667962aa3632bb54f783ff8dfc75671e9c38c1cb
+_commit=5728caa0626624ab0c2cac198a78635a79457c70
 sources=("${pkgname}_${pkgver}.orig.tar.gz::https://github.com/cartesi/rollups-node/archive/${_commit}.tar.gz")
-sha256sums=("ee35bc966b69cfd0594cc0a77cc7f9b0b7f97793c6a92c77e255124aa1b2134e  ${pkgname}_${pkgver}.orig.tar.gz")
+sha256sums=("76f116bd7c108e49b2df33ce5eee2ff17970674aed96d086df20fd99e016a026  ${pkgname}_${pkgver}.orig.tar.gz")
 arch=any
 
 prepare() {
